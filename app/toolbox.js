@@ -567,5 +567,21 @@ ui.save.addEventListener('click',async()=>{if(busy||ui.save.disabled)return;cons
   $('lb-next').addEventListener('click',()=>stepLightbox(1));
   document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape'){e.preventDefault();closeLightbox();}else if(e.key==='ArrowLeft'){e.preventDefault();stepLightbox(1);}else if(e.key==='ArrowRight'){e.preventDefault();stepLightbox(-1);}});
  })();
+
+ /* ---------- فتح أداة مباشرة من اللينك (?tool=) ---------- */
+ const TOOL_SLUGS={merge:'merge',split:'split',organize:'organize',rotate:'rotate','images-to-pdf':'images',images:'images',img2pdf:'images','image-to-pdf':'images',compress:'compress',watermark:'watermark','page-numbers':'number',crop:'crop','pdf-to-images':'render',render:'render',mix:'mix','blank-pages':'blanks','paper-size':'paper',paper:'paper','pages-per-sheet':'nup',nup:'nup','extract-text':'text',text:'text',metadata:'meta',meta:'meta',ocr:'ocr',booklet:'booklet','split-batches':'batches',batches:'batches',notes:'note',note:'note',scan:'scan','searchable-pdf':'searchable',searchable:'searchable',compare:'compare','pdf-to-word':'pdfword',pdfword:'pdfword','image-to-word':'imageword',imageword:'imageword'};
+ (function openToolFromUrl(){
+  const q=new URLSearchParams(location.search);const raw=(q.get('tool')||'').trim().toLowerCase();
+  if(!raw)return;
+  const slug=raw.replace(/[\s_]+/g,'-');
+  const key=TOOL_SLUGS[slug]||TOOL_SLUGS[raw]||(tools[slug]?slug:'');
+  if(!key||!tools[key])return;
+  const btn=ui.tools.querySelector('button[data-tool="'+key+'"]');if(!btn)return;
+  current=key;$('filename').value=st().name;settings();render();
+  document.body.classList.add('single-tool');
+  const nav=$('tool-nav');if(nav){nav.hidden=false;$('tool-nav-name').textContent=tools[key].name;}
+  document.title=tools[key].name+' — CopyCode PDF';
+  window.scrollTo(0,0);
+ })();
  settings();render();if(!lib)inputMessage('فك الضغط عن المجلد كله وافتح PDF-Toolbox.html من جواه، مش من نافذة معاينة الـZIP.',true);
 })();

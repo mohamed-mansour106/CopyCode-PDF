@@ -30,3 +30,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .lb-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lb-nav button{font-size:.8rem}
 .lb-pos{font-size:.76rem;color:var(--sub);text-align:center;flex:1;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* ---------- وضع الأداة الواحدة (?tool=) ---------- */
+.tool-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
+.tool-nav a{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--teal);font-weight:700;font-size:.84rem;text-decoration:none}
+.tool-nav a:hover{background:var(--soft);border-color:#99b9ae}
+.tool-nav span{font-size:.86rem;color:var(--sub);font-weight:650}
+body.single-tool .hero,body.single-tool .tool-finder,body.single-tool #tools,body.single-tool #tool-results{display:none!important}
